@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相对论可视化演示系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- 引入 MathJax 用于显示公式 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <h1>相对论可视化实验室</h1>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-module="special">狭义相对论</button>
+                <button class="nav-btn" data-module="general">广义相对论</button>
+            </nav>
+        </header>
+
+        <main class="content-area">
+            <div class="canvas-container">
+                <svg id="main-canvas" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
+                    <!-- 动画内容将通过 JS 动态生成 -->
+                    <defs>
+                        <!-- 定义一些复用的图形元素 -->
+                        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"
+                            markerUnits="strokeWidth">
+                            <path d="M0,0 L0,6 L9,3 z" fill="#fff" />
+                        </marker>
+                    </defs>
+                    <g id="scene-layer"></g>
+                    <g id="ui-layer"></g>
+                </svg>
+            </div>
+
+            <aside class="controls-panel">
+                <div class="control-group" id="special-controls">
+                    <h3>参数设置</h3>
+                    <div class="slider-container">
+                        <label for="velocity">速度 (v/c): <span id="velocity-val">0.00</span></label>
+                        <input type="range" id="velocity" min="0" max="0.99" step="0.01" value="0">
+                    </div>
+                    <div class="info-display">
+                        <p>洛伦兹因子 ($\gamma$): <span id="gamma-val">1.000</span></p>
+                        <p>观察者时间: <span id="observer-time">0.00</span>s</p>
+                        <p>运动者时间: <span id="moving-time">0.00</span>s</p>
+                    </div>
+                    <div class="scene-selector">
+                        <label>演示场景：</label>
+                        <select id="sr-scene-select">
+                            <option value="time-dilation">时间膨胀 (钟慢效应)</option>
+                            <option value="length-contraction">长度收缩</option>
+                            <option value="simultaneity">同时性的相对性</option>
+                            <option value="minkowski">洛伦兹变换 (闵可夫斯基图)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-group hidden" id="general-controls">
+                    <h3>参数设置</h3>
+                    <div class="slider-container">
+                        <label for="gravity">引力强度: <span id="gravity-val">中</span></label>
+                        <input type="range" id="gravity" min="0" max="100" step="1" value="50">
+                    </div>
+                    <div class="scene-selector">
+                        <label>演示场景：</label>
+                        <select id="gr-scene-select">
+                            <option value="spacetime-curvature">时空弯曲</option>
+                            <option value="gravitational-lensing">引力透镜</option>
+                        </select>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <section class="explanation-area">
+            <h2 id="topic-title">原理讲解</h2>
+            <div id="topic-content">
+                <!-- 动态内容 -->
+                <p>请选择一个演示场景开始。</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="special_relativity.js"></script>
+    <script src="general_relativity.js"></script>
+</body>
+
+</html>
